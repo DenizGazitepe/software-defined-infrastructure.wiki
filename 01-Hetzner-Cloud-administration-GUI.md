@@ -43,28 +43,28 @@ Open a shell and type:
 This creates ssh key pair (usally in the folder "user/.ssh")
 Optionally you can enter a passphrase for the key.
 
-`C:\Users\Nico>ssh-keygen -t ed25519`
-`Generating public/private ed25519 key pair.`
-`Enter file in which to save the key (C:\Users\Nico/.ssh/id_ed25519):`
-`Created directory 'C:\\Users\\Nico/.ssh'.`
-`Enter passphrase (empty for no passphrase):`
-`Enter same passphrase again:`
-`Your identification has been saved in C:\Users\Nico/.ssh/id_ed25519`
-`Your public key has been saved in C:\Users\Nico/.ssh/id_ed25519.pub`
-`The key fingerprint is:`
-`SHA256:xu8T15D3IbW1syQlgh5RXI2I0WqgglIWY+DBoj4nVA4 nico@DESKTOP-HFN9MUV`
-`The key's randomart image is:`
-`+--[ED25519 256]--+`
-`|oo+.     oO.o.o  |`
-`|oE+o   . + = o +.|`
-`|o+=   . o o ..+ +|`
-`|oo o . . +  oo.* |`
-`|+   .   S    ++.+|`
-`| + .   . .. . ...|`
-`|  +       .o     |`
-`|         ..      |`
-`|          ..     |`
-`+----[SHA256]-----+`
+`C:\Users\Nico>ssh-keygen -t ed25519
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (C:\Users\Nico/.ssh/id_ed25519):
+Created directory 'C:\\Users\\Nico/.ssh'.
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in C:\Users\Nico/.ssh/id_ed25519
+Your public key has been saved in C:\Users\Nico/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:xu8T15D3IbW1syQlgh5RXI2I0WqgglIWY+DBoj4nVA4 nico@DESKTOP-HFN9MUV
+The key's randomart image is:
++--[ED25519 256]--+
+|oo+.     oO.o.o  |
+|oE+o   . + = o +.|
+|o+=   . o o ..+ +|
+|oo o . . +  oo.* |
+|+   .   S    ++.+|
+| + .   . .. . ...|
+|  +       .o     |
+|         ..      |
+|          ..     |
++----[SHA256]-----+`
 
 It is important that the file is actually named 'id_ed25519' otherwise the key might not be found later when we try to use it to connect to the server. 
 
