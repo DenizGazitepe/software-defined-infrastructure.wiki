@@ -67,4 +67,4 @@ Also we don't have a firewall or ssh-login yet and have to navigate to [Hetzners
 ## Adding the ssh-keys
 
 ## Securely storing the API-Token 
-
+Guide to [Managing Terraform secrets](https://blog.gruntwork.io/a-comprehensive-guide-to-managing-secrets-in-your-terraform-code-1d586955ace1).
