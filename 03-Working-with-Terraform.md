@@ -12,7 +12,11 @@
 
 **ATTENTION! You can't acces the token on Hetzners website again, so make sure you store it in a secure and accessable location for later use!**
 
-# Create a basic Terraform configuration
+# Terraform Introduction
+## Creating a basic Terraform configuration
+
+First create a new folder and a new text-file in it. Then rename the text-file to "main.tf", open it in your texteditor/IDE of choice and write a basic terraform configuration.
+
 [Terraform/hcloud](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/server)
 ```terraform
 # Define Hetzner cloud provider
@@ -37,3 +41,20 @@ resource "hcloud_server" "helloServer" {
   server_type  =  "cx22"   
 }
 ```
+## Creating a server with terraform
+Open a terminal and change to the folder containing the "main.tf" file.
+`cd C:\Users\Nico\Desktop\tf_server_config`
+Now you can initialize the terraform configuration with terraform [init](https://developer.hashicorp.com/terraform/cli/commands/init):
+`terraform init`
+After initialization you can run first terraform [plan](https://developer.hashicorp.com/terraform/cli/commands/plan) and then terraform [apply](https://developer.hashicorp.com/terraform/cli/commands/apply) to create your server.
+`terraform plan`
+`terraform apply`
+
+Now you can go to [Hetzners GUI](https://www.hetzner.com/) and check if the server got created.
+
+After that run terraform [destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy) to delete the server again.
+`terraform destroy`
+
+# Improving the server
+
+
