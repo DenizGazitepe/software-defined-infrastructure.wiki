@@ -12,4 +12,4 @@
 
 **ATTENTION! You can't acces the token on Hetzners website again, so make sure you store it in a secure and accessable location for later use!**
 
-# Create a basicminimal Terraform configuration
+# Create a basic Terraform configuration
