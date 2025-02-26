@@ -13,3 +13,27 @@
 **ATTENTION! You can't acces the token on Hetzners website again, so make sure you store it in a secure and accessable location for later use!**
 
 # Create a basic Terraform configuration
+[Hetzner/hcloud](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/server)
+```terraform
+# Define Hetzner cloud provider
+terraform {
+  required_providers {
+    hcloud = {
+      source = "hetznercloud/hcloud"
+    }
+  }
+  required_version = ">= 0.13"
+}
+
+# Configure the Hetzner Cloud API token
+provider "hcloud" {
+  token = "your_api_token_goes_here"
+}
+
+# Create a server
+resource "hcloud_server" "helloServer" {
+  name         = "hello"
+  image        =  "debian-12"
+  server_type  =  "cx22"   
+}
+```
