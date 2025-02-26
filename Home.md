@@ -13,12 +13,12 @@ Welcome to the software-defined-infrastructure wiki!
 	1.  [ ] Subdomain per group
 	2.  [ ] Task 3 (5): Enhancing your web server
 3. Working with Terraform
-	1.  [ ] Terraform introduction and installation
-	2.  [ ] Hetzner API token
-	3.  [ ] Terraform configuration
-	4.  [ ] Terraform init
-	5.  [ ] Terraform plan
-	6.  [ ] Terraform apply
+	1.  [x] Terraform introduction and installation
+	2.  [x] Hetzner API token
+	3.  [x] Terraform configuration
+	4.  [x] Terraform init
+	5.  [x] Terraform plan
+	6.  [x] Terraform apply
 	7.  [ ] Firewall, ssh access
 	8.  [ ] apply ssh key access
 	9.  [ ] Version control and visible provider API token
