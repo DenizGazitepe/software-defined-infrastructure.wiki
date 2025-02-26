@@ -102,11 +102,11 @@ gtest3
 `apt install nginx`
 `systemctl status nginx`
 
-8. Use [wget](https://linux.die.net/man/1/wget) for locally accessing http://167.235.54.109 verifying [HTTP](https://freedocs.mi.hdm-stuttgart.de/glossary.html#glo_HTTP) (port 80) accessibility from your host machine:
+8. Use [wget](https://linux.die.net/man/1/wget) for locally accessing http://167.235.54.109 verifying HTTP(port 80) accessibility from your host machine:
 `wget -O - http://167.235.54.109`
 
 9. Try accessing http://167.235.54.109 via a browser. This external connection fails although accessing it locally in 8. worked. What might be the reason for this behavior?
 
-10. Modify your firewall adding an inbound [HTTP](https://freedocs.mi.hdm-stuttgart.de/glossary.html#glo_HTTP) traffic rule and try again accessing http://167.235.54.109 in your browser.
+10. Modify your firewall adding an inbound HTTP traffic rule and try again accessing http://167.235.54.109 in your browser.
 
 11. Once you are done again, don't forget to delete the server-
