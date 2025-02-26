@@ -4,11 +4,11 @@ Welcome to the software-defined-infrastructure wiki!
 
 # Todo
 1. Hetzner Cloud administration GUI
-	1.  [ ] Create and publish a Hetzner Account
-	2.  [ ] Task 1 (3): Create your first server (SKIPPED KEYBOARD PART)
-	3.  [ ] Current server security flaws
-	4.  [ ] Create SSH key pair
-	5.  [ ] Task 2 (4): Improve your Servers Security
+	1.  [x] Create and publish a Hetzner Account
+	2.  [x] Task 1 (3): Create your first server (SKIPPED KEYBOARD PART)
+	3.  [x] Current server security flaws
+	4.  [x] Create SSH key pair
+	5.  [x] Task 2 (4): Improve your Servers Security
 2. SDI exercises related DNS server
 	1.  [ ] Subdomain per group
 	2.  [ ] Task 3 (5): Enhancing your web server
