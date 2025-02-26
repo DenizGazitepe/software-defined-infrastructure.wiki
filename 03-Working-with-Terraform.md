@@ -56,5 +56,15 @@ After that run terraform [destroy](https://developer.hashicorp.com/terraform/cli
 `terraform destroy`
 
 # Improving the server
+## Problems with the basic configuration
+Currently the API-Token is hardcoded, which is bad when you use [VCS](https://en.wikipedia.org/wiki/Version_control) since someone else might gain access to your server this way.
+Also we don't have a firewall or ssh-login yet and have to navigate to [Hetzners GUI](https://www.hetzner.com/) to find out the public IP of our server.
 
+## Terraform output
+
+## Adding the firewall
+
+## Adding the ssh-keys
+
+## Securely storing the API-Token 
 
