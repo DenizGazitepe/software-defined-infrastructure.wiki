@@ -6,3 +6,10 @@
 - [Install Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli).
 
 # Hetzner API
+- Go to https://www.hetzner.com/ in your browser of choice, log in, open your project and go to "Security" -> "API Tokens" -> "Generate API Token"
+- Enter a name and hit "Generate API token".
+- Copy the generated token's value and store it in a secure location e.g. a password manager.
+
+**ATTENTION! You can't acces the token on Hetzners website again, so make sure you store it in a secure and accessable location for later use!**
+
+# Create a basicminimal Terraform configuration
