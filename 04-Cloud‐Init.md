@@ -87,3 +87,47 @@ And then change the user_data reference in the "helloServer":
 `user_data    = local_file.user_data.content`
 
 Now a local userData.yml file gets created when terraform apply is run.
+
+When re-creating the server with our current cloud-init template we get the following error when running `ssh devops@138.199.207.20`
+
+```txt
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+```
+
+This error occurs because each time we recreate the server, it generates a new SSH host key. Since we're connecting to the same IP address but with a different host key, SSH warns us about the mismatch with the previously stored key in our local `known_hosts` file.
+
+To prevent this we can generate a new `"local_file"` resource containing the known hosts for our SSH keys:
+
+```tf
+resource "local_file" "known_hosts" {
+  content         = "${hcloud_server.helloServer.ipv4_address} ${tls_private_key.host.public_key_openssh}"
+  filename        = "gen/known_hosts"
+  file_permission = "644"
+}
+```
+
+Then create a shell script to instruct the created server to use the generated known hosts file:
+
+```tf
+resource "local_file" "ssh_script" {
+  content = templatefile("tpl/ssh.sh", {
+    ip = hcloud_server.helloServer.ipv4_address
+  })
+  filename        = "bin/ssh"
+  file_permission = "700"
+  depends_on      = [local_file.known_hosts]
+}
+```
+
+```bash
+#!/usr/bin/env bash
+
+GEN_DIR=$(dirname "$0")/../gen
+
+ssh -o UserKnownHostsFile= \
+    "$GEN_DIR/known_hosts" devops@${ip} "$@"
+```
