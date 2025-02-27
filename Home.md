@@ -24,11 +24,11 @@ Welcome to the software-defined-infrastructure wiki!
 	9.  [x] Version control and visible provider API token
 	10.  [x] Task 4(6) Incrementally creating a base system
 4. Coud-Init
-	1.  [ ] Cloud Init Introduction and reference
-	2.  [ ] Terraform interface to cloud init
-	3.  [ ] userData.yml
-	4.  [ ] Template files
-	5.  [ ] Task 5 (7) Working on Cloud Init
+	1.  [x] Cloud Init Introduction and reference
+	2.  [x] Terraform interface to cloud init
+	3.  [x] userData.yml
+	4.  [x] Template files
+	5.  [x] Task 5 (7) Working on Cloud Init
 	6.  [ ] Task 6 (8) Solving ssh/known_hosts
 5. Volumes
 	1.  [ ] Task 7 (9) Auto mounting a volume
