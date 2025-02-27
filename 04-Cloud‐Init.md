@@ -7,7 +7,7 @@ To change that we use cloud-init.
 To run commands on server creation we create a cloud-config file, "userData.yml".
 
 userData.yml:
-```
+```yaml
 #cloud-config
 packages:
   - nginx
@@ -31,7 +31,7 @@ Note: Connecting via browser would still fail here since we didn't add port 80 t
 Currently we allow access to people with the correct ssh-key but we don't disallow password login yet.
 To change that we add a user "devops" to our "userData.yml".
 
-```
+```yaml
 #cloud-config
 write_files:
  - content: |
@@ -64,7 +64,7 @@ runcmd:
 Next we create two new folders in our project, "gen" and "tpl".
 - Move the "userData.yml" into the "tpl" folder.
 - Create a new resource in "main.tf"
-```
+```tf
 resource "local_file" "user_data" {
   content = templatefile("tpl/userData.yml", {
     loginUser       = "devops"
