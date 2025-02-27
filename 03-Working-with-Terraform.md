@@ -59,7 +59,7 @@ Also we don't have a firewall or ssh-login yet and have to navigate to [Hetzners
 Guide to [Managing Terraform secrets](https://blog.gruntwork.io/a-comprehensive-guide-to-managing-secrets-in-your-terraform-code-1d586955ace1).
 In order to store our API-Token safely we use variables. Create "variables.tf" in the same folder as the "main.tf".
 variables.tf:
-```
+```terraform
 variable "hcloud_token" {
   nullable = false
   sensitive = true
@@ -67,7 +67,7 @@ variable "hcloud_token" {
 ```
 Next create "providers.tf" in the same location:
 providers.tf:
-```
+```terraform
 provider "hcloud" {
   token = var.hcloud_token
 }
@@ -81,7 +81,7 @@ When we run terraform plan, apply or destroy now, we get asked to enter our API-
 ## Adding the firewall
 For the firewall we add the following line to the "main.tf"
 
-```
+```terraform
 # Setup the firewall
 resource "hcloud_firewall" "sshFw" {
   name = "ssh-firewall"
@@ -98,7 +98,7 @@ Add this line under 'resource "hcloud_server" "helloServer"
 `firewall_ids = [hcloud_firewall.sshFw.id]`
 ## Adding the ssh-keys
 To enable login via ssh-keys we add (for each) key a resource in a format like this:
-```
+```terraform
 resource "hcloud_ssh_key" "loginNico" {
   name       = "nico@your-device"
   public_key = "your-public-key"
@@ -110,7 +110,7 @@ Then we need to add the keys to our server resource again, like we did with the 
 ## Terraform output
 Finally we add output to our server so that we can see the servers public ip and datacenter at creation.
 For this we create "outputs.tf"
-```
+```terraform
 output "hello_ip_addr" {
   value       = hcloud_server.helloServer.ipv4_address
   description = "The server's IPv4 address"
