@@ -31,8 +31,8 @@ Welcome to the software-defined-infrastructure wiki!
 	5.  [x] Task 5 (7) Working on Cloud Init
 	6.  [ ] Task 6 (8) Solving ssh/known_hosts
 5. Volumes
-	1.  [ ] Task 7 (9) Auto mounting a volume
-	2.  [ ] Task 8 (10) Mount point's name specification
+	1.  [x] Task 7 (9) Auto mounting a volume
+	2.  [x] Task 8 (10) Mount point's name specification
 6. Private Networks
 	1.  [ ] Task 9 (11) Creating a subnet
 	2.  [ ] Task 10 (12) Adding an application level gateway
