@@ -19,10 +19,10 @@ Welcome to the software-defined-infrastructure wiki!
 	4.  [x] Terraform init
 	5.  [x] Terraform plan
 	6.  [x] Terraform apply
-	7.  [ ] Firewall, ssh access
-	8.  [ ] apply ssh key access
-	9.  [ ] Version control and visible provider API token
-	10.  [ ] Task 4(6) Incrementally creating a base system
+	7.  [x] Firewall, ssh access
+	8.  [x] apply ssh key access
+	9.  [x] Version control and visible provider API token
+	10.  [x] Task 4(6) Incrementally creating a base system
 4. Coud-Init
 	1.  [ ] Cloud Init Introduction and reference
 	2.  [ ] Terraform interface to cloud init
