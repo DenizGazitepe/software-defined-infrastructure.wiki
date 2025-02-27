@@ -6,7 +6,7 @@
 - Share your Hetzner Account name (the registration e-mail) to your SDI course's group in [Illias](https://learn.mi.hdm-stuttgart.de/)
 - Upon confirmation by your lecturer a Hetzner project space e.g. g01 corresponding to your group should be accessible after login.
 
-# Task 1: Create your first server
+# Creating the first server
 
 1. Go to [https://www.hetzner.com](https://www.hetzner.com/) in your browser of choice.
 2. Login to your account
@@ -57,7 +57,7 @@ In your '.ssh' folder you should now find:
 2. Your public key (id_ed25519.pub)
 3. Your 'known-hosts' file
 
-# Task 2: Improve your server's security
+# Improve the server's security
 1. Go to the "Firewalls" tab on the left and create a firewall with the two default rules:
 - TCP, Port 22 (this opens the port for ssh-connections)
 - ICMP
@@ -80,9 +80,15 @@ rtt min/avg/max/mdev = 12.325/12.749/13.173/0.424 ms
 `ssh root@(your-public-ip-here)`
 You might get asked if you trust the connection and want to add it to your known_hosts, you can just accept and continue.
 Afterwards your console should look like this:
-
-$ ssh root@167.235.54.109
-Linux gtest3 6.1.0-21-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.90-1 (2024-05-03) x86_64
+```
+ssh root@138.199.207.20
+The authenticity of host '138.199.207.20 (138.199.207.20)' can't be established.
+ED25519 key fingerprint is SHA256:z0Ry7z6yJIQHRDe0sK+KjXry8LJuJWD3RE6z1QlpW3A.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+yes
+Warning: Permanently added '138.199.207.20' (ED25519) to the list of known hosts.
+Linux hello 6.1.0-31-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.128-1 (2025-02-07) x86_64
 
 The programs included with the Debian GNU/Linux system are free software;
 the exact distribution terms for each program are described in the
@@ -90,11 +96,8 @@ individual files in /usr/share/doc/*/copyright.
 
 Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
 permitted by applicable law.
-Last login: Tue Jun  4 08:15:42 2024 from 217.245.243.187
-
-root@gtest3:~# hostname
-gtest3
-
+root@hello:~$
+```
 6. You are now connected to your server, try to update and reboot it via:
 `apt update && apt upgrade`
 
@@ -109,4 +112,4 @@ gtest3
 
 10. Modify your firewall adding an inbound HTTP traffic rule and try again accessing http://167.235.54.109 in your browser.
 
-11. Once you are done again, don't forget to delete the server-
+11. Once you are done again, don't forget to delete the server
