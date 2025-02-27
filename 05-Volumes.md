@@ -1,7 +1,7 @@
 # Auto mounting a volume
 To add a volume to our server we can simply at a new resource to the "main.tf"
 
-```
+```terraform
 resource "hcloud_volume" "volume01" {
   name      = "volume1"
   size      = 10
@@ -11,7 +11,7 @@ resource "hcloud_volume" "volume01" {
 }
 ```
 We can also add these lines to "output.tf", to get information about the volume ID on creation.
-```
+```terraform
 output "volume_id" {
  value = hcloud_volume.volume01.id
  description = "The volume's id"
@@ -21,7 +21,7 @@ output "volume_id" {
 Since we might want to attach an already existing volume to the server, its better to create server and volume seperatly and attach the volume at server creation.
 For this the location of the volume and server need to be the same so we also need to set the location for the volume.
 
-```
+```terraform
 resource "hcloud_volume" "volume01" {
   name = "volume1"
   location = "nbg1"
@@ -32,7 +32,7 @@ resource "hcloud_volume" "volume01" {
 ```
 Before the volume can be mounted the server needs to be created so the server resource needs to be above the "hcloud_volume_attachment" resource:
 
-```
+```terraform
 # Create a server
 resource "hcloud_server" "helloServer" {
   name         = "hello"
@@ -58,7 +58,7 @@ Up until now you might have used "datacenter" for the location of the server, bu
 
 To mount the volume to our server we also need to run a few commands.
 Since we don't want to type them each time we create a server, we add them to the "runcmd" section of the "userData.yml" template file.
-```
+```yaml
   - echo
   - `/bin/ls /dev/disk/by-id/*${volume_id}`
   - /vol01 xfs discard,nofail,defaults 0 0 >> /etc/fstab
