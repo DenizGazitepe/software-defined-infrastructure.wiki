@@ -50,6 +50,7 @@ resource "hcloud_volume_attachment" "main" {
 }
 ```
 **Note:**
+
 Up until now you might have used "datacenter" for the location of the server, but due to some quirks you have to use the "location" argument instead now. The reason for that is:
 - Volume and Server need to be in the same location
 - Volume only has a location argument and the corresponding "datacenter" argument can't be used with that even thou there is only one datacenter at each location
