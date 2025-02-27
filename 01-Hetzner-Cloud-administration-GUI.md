@@ -2,12 +2,7 @@
 - Sign up at https://accounts.hetzner.com/signUp, optionally enable 2-factor authentication.
 - No payment is required, but ID is needed for validation
 
-# Setting up a Project space
-- Share your Hetzner Account name (the registration e-mail) to your SDI course's group in [Illias](https://learn.mi.hdm-stuttgart.de/)
-- Upon confirmation by your lecturer a Hetzner project space e.g. g01 corresponding to your group should be accessible after login.
-
 # Creating the first server
-
 1. Go to [https://www.hetzner.com](https://www.hetzner.com/) in your browser of choice.
 2. Login to your account
 3. Click at the top right on the square drop down menu
@@ -28,7 +23,6 @@
     To do that, go to the "Server" tab again, click on the 3 dots on the right of the server and select "delete". Enter the name of your server and press the delete server button.
 
 # Current server security flaws
-
 - No automatic updates, and installation images are often outdated
 - Password based logins being notoriously prone to attacks.
 - There is no firewall yet restricting network access. Insecurely configured supplementary software components e.g. database servers may lead to disaster
@@ -62,19 +56,17 @@ In your '.ssh' folder you should now find:
 - TCP, Port 22 (this opens the port for ssh-connections)
 - ICMP
 2. Go to the "Security" tab, add your public ssh key (copy and paste the text from the id_ed25519.pub file) and insert a name.
-3. Follow the steps from Task 1 again to create a server, but this time select your newly create firewall and ssh-keys.
+3. Create a server again, but this time select your newly create firewall and ssh-keys.
 4. To test if everything work correctly, click on the "Server" tab and copy the public IP (you can just click it). The try to ping your server over the terminal:
 `ping (your-public-ip-here)`
 If your server is reachable, the output should look like this:
 
-$ ping 167.235.54.109
-PING 167.235.54.109 (167.235.54.109) 56(84) bytes of data.
-64 bytes from 167.235.54.109: icmp_seq=1 ttl=54 time=13.2 ms
-64 bytes from 167.235.54.109: icmp_seq=2 ttl=54 time=12.3 ms
+ping 138.199.207.20
+PING 138.199.207.20 (138.199.207.20) 56(84) bytes of data.
+64 bytes from 138.199.207.20: icmp_seq=1 ttl=54 time=11.2 ms
+64 bytes from 138.199.207.20: icmp_seq=2 ttl=54 time=14.2 ms
 ^C
---- 167.235.54.109 ping statistics ---
-2 packets transmitted, 2 received, 0% packet loss, time 1001ms
-rtt min/avg/max/mdev = 12.325/12.749/13.173/0.424 ms
+--- 138.199.207.20 ping statistics ---
 
 5. Next try to connect per ssh to your server:
 `ssh root@(your-public-ip-here)`
@@ -105,11 +97,9 @@ root@hello:~$
 `apt install nginx`
 `systemctl status nginx`
 
-8. Use [wget](https://linux.die.net/man/1/wget) for locally accessing http://167.235.54.109 verifying HTTP(port 80) accessibility from your host machine:
-`wget -O - http://167.235.54.109`
+8. Use [wget](https://linux.die.net/man/1/wget) for locally accessing http://138.199.207.20, verifying HTTP (Port 80) accessibility:
+`wget -O - http://138.199.207.20`
 
-9. Try accessing http://167.235.54.109 via a browser. This external connection fails although accessing it locally in 8. worked. What might be the reason for this behavior?
+9. Try accessing http://138.199.207.20 via a browser. This external connection fails although accessing it locally in 8. worked.
 
-10. Modify your firewall adding an inbound HTTP traffic rule and try again accessing http://167.235.54.109 in your browser.
-
-11. Once you are done again, don't forget to delete the server
+10. We add an inbound HTTP traffic rule (TCP Port 80) and try again to access http://138.199.207.20 via browser. This time we can connect because our firewall allows external HTTP connections now.
