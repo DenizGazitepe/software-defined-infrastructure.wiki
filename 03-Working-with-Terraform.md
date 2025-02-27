@@ -6,14 +6,13 @@ Before continuing, install [Terraform](https://developer.hashicorp.com/terraform
 - Enter a name and hit "Generate API token".
 - Copy the generated token's value and store it in a secure location e.g. a password manager.
 
-**ATTENTION! You can't acces the token on Hetzners website again, so make sure you store it in a secure and accessable location for later use!**
+**ATTENTION! You can't access the token on Hetzners website again, so make sure you store it in a secure and accessable location for later use!**
 
 # Terraform Introduction
 ## Creating a basic Terraform configuration
 
-First create a new folder and a new text-file in it. Then rename the text-file to "main.tf", open it in your texteditor/IDE of choice and write a basic terraform configuration.
+First create a new folder and a new text-file in it. Then rename the text-file to "main.tf", open it in your texteditor/IDE of choice and write a basic [terraform configuration](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/server).
 
-[Terraform/hcloud](https://registry.terraform.io/providers/hetznercloud/hcloud/latest/docs/resources/server)
 ```terraform
 # Define Hetzner cloud provider
 terraform {
@@ -56,11 +55,72 @@ After that run terraform [destroy](https://developer.hashicorp.com/terraform/cli
 Currently the API-Token is hardcoded, which is bad when you use [VCS](https://en.wikipedia.org/wiki/Version_control) since someone else might gain access to your server this way.
 Also we don't have a firewall or ssh-login yet and have to navigate to [Hetzners GUI](https://www.hetzner.com/) to find out the public IP of our server.
 
-## Terraform output
-
-## Adding the firewall
-
-## Adding the ssh-keys
-
 ## Securely storing the API-Token 
 Guide to [Managing Terraform secrets](https://blog.gruntwork.io/a-comprehensive-guide-to-managing-secrets-in-your-terraform-code-1d586955ace1).
+In order to store our API-Token safely we use variables. Create "variables.tf" in the same folder as the "main.tf".
+variables.tf:
+```
+variable "hcloud_token" {
+  nullable = false
+  sensitive = true
+}
+```
+Next create "providers.tf" in the same location:
+providers.tf:
+```
+provider "hcloud" {
+  token = var.hcloud_token
+}
+```
+Finally add ".env.example"
+".env.example"
+`export TF_VAR_hcloud_token=your_api_key`
+
+When we run terraform plan, apply or destroy now, we get asked to enter our API-Key.
+
+## Adding the firewall
+For the firewall we add the following line to the "main.tf"
+
+```
+# Setup the firewall
+resource "hcloud_firewall" "sshFw" {
+  name = "ssh-firewall"
+  rule {
+    direction  = "in"
+    protocol   = "tcp"
+    port       = "22"
+    source_ips = ["0.0.0.0/0", "::/0"]
+  }
+}
+```
+Now we need to add the firewall to our server resource.
+Add this line under 'resource "hcloud_server" "helloServer"
+`firewall_ids = [hcloud_firewall.sshFw.id]`
+## Adding the ssh-keys
+To enable login via ssh-keys we add (for each) key a resource in a format like this:
+```
+resource "hcloud_ssh_key" "loginNico" {
+  name       = "nico@your-device"
+  public_key = "your-public-key"
+}
+```
+Then we need to add the keys to our server resource again, like we did with the firewall before (multiple keys are seperated with ",").
+`ssh_keys     = [hcloud_ssh_key.loginNico.id]`
+
+## Terraform output
+Finally we add output to our server so that we can see the servers public ip and datacenter at creation.
+For this we create "outputs.tf"
+```
+output "hello_ip_addr" {
+  value       = hcloud_server.helloServer.ipv4_address
+  description = "The server's IPv4 address"
+}
+
+output "hello_datacenter" {
+  value       = hcloud_server.helloServer.datacenter
+  description = "The server's datacenter"
+}
+```
+
+
+
