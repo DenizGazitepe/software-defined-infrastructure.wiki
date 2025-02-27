@@ -1,1 +1,1 @@
-# Adding a DNS adress
+# Adding a DNS address

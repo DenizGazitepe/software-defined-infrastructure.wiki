@@ -1,4 +1,5 @@
 # Working on Cloud-init
+
 Currently with terraform, we can only create servers from an (possibly outdated) image with default settings.
 To change that we use cloud-init.
 
@@ -7,6 +8,7 @@ To change that we use cloud-init.
 To run commands on server creation we create a cloud-config file, "userData.yml".
 
 userData.yml:
+
 ```yaml
 #cloud-config
 packages:
@@ -19,6 +21,7 @@ runcmd:
     created $(date -u)" >> /var/www/html/index.html
   - systemctl restart ssh
 ```
+
 Next we need to reference the template file in our "main.tf", so we add this line to the "helloServer" resource:
 `user_data    = file("userData.yml")`
 
@@ -28,6 +31,7 @@ To verify you can login via the terminal and run `systemctl status nginx`, as we
 Note: Connecting via browser would still fail here since we didn't add port 80 to our firewall rules.
 
 ## Managing access
+
 Currently we allow access to people with the correct ssh-key but we don't disallow password login yet.
 To change that we add a user "devops" to our "userData.yml".
 
@@ -61,9 +65,12 @@ runcmd:
     created $(date -u)" >> /var/www/html/index.html
   - systemctl restart ssh
 ```
+
 Next we create two new folders in our project, "gen" and "tpl".
+
 - Move the "userData.yml" into the "tpl" folder.
 - Create a new resource in "main.tf"
+
 ```tf
 resource "local_file" "user_data" {
   content = templatefile("tpl/userData.yml", {
@@ -75,9 +82,8 @@ resource "local_file" "user_data" {
   filename = "gen/userData.yml"
 }
 ```
+
 And then change the user_data reference in the "helloServer":
 `user_data    = local_file.user_data.content`
 
 Now a local userData.yml file gets created when terraform apply is run.
-
-## Sovling ~/.ssh/known_hosts quirk
