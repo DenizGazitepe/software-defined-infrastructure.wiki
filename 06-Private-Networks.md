@@ -46,6 +46,8 @@ resource "hcloud_server" "helloServer" {
 }
 ```
 
+Note that both `gateway` and `ip` must be the same IP.
+
 And two internal servers:
 
 ```tf
