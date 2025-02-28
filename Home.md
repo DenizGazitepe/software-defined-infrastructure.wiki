@@ -30,7 +30,7 @@
    3. [x] userData.yml
    4. [x] Template files
    5. [x] Task 5 (7) Working on Cloud Init
-   6. [ ] Task 6 (8) Solving ssh/known_hosts
+   6. [x] Task 6 (8) Solving ssh/known_hosts
 5. Volumes
    1. [x] Task 7 (9) Auto mounting a volume
    2. [x] Task 8 (10) Mount point's name specification
