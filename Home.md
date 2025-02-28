@@ -11,8 +11,7 @@
    4. [x] Create SSH key pair
    5. [x] Task 2 (4): Improve your Servers Security
 2. SDI exercises related DNS server
-   1. [ ] Subdomain per group
-   2. [ ] Task 3 (5): Enhancing your web server
+   1. [x] Task 3 (5): Enhancing your web server
 3. Working with Terraform
    1. [x] Terraform introduction and installation
    2. [x] Hetzner API token
@@ -35,7 +34,7 @@
    1. [x] Task 7 (9) Auto mounting a volume
    2. [x] Task 8 (10) Mount point's name specification
 6. Private Networks
-   1. [ ] Task 9 (11) Creating a subnet
-   2. [ ] Task 10 (12) Adding an application level gateway
+   1. [x] Task 9 (11) Creating a subnet
+   2. [x] Task 10 (12) Adding an application level gateway
 7. Terraform and DNS
    1. Task 11 (13) Creating a host with corresponding DNS entry
