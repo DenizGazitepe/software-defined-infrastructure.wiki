@@ -37,4 +37,4 @@
    1. [x] Task 9 (11) Creating a subnet
    2. [x] Task 10 (12) Adding an application level gateway
 7. Terraform and DNS
-   1. Task 11 (13) Creating a host with corresponding DNS entry
+   1. [x] Task 11 (13) Creating a host with corresponding DNS entry
