@@ -131,3 +131,49 @@ By separating storage (the volume) from compute (the servers), you can recover o
 #### Network Redundancy
 
 The foundation is laid for high-availability setups where internal services can be replicated across multiple servers.
+
+## Adding an application level gateway
+
+Currently the gateway doesn't allow internet access for the "intern" servers.
+To change this we add a primary IP address to the server over which we can connect to the gateway and from the gateway to our private servers.
+First we add a primary IP address to in our "main.tf":
+```terraform
+# Create primary IP address
+resource "hcloud_primary_ip" "primary_ip" {
+  name          = "primary_ip_test"
+  datacenter    = "nbg1-dc3"
+  type          = "ipv4"
+  assignee_type = "server"
+  auto_delete   = true
+  labels = {
+    "hallo" : "welt"
+  }
+}
+```
+
+Then we add the "primary_ip" to our "helloServer":
+```terraform
+# Create a server
+resource "hcloud_server" "helloServer" {
+    network_id = hcloud_network.pNet.id
+    ip         = "10.0.1.20"
+  }
+  public_net {
+    ipv4 = hcloud_primary_ip.primary_ip.id
+  }
+}
+```
+This now allows us to connect to our gateway and then to our intern resources, althought only if authforwarding is enabled.
+**Note:**
+To enable authforwarding on windows make sure of the following:
+1. In your  ~/.ssh/config file, add the connection for which you want to enable authforwarding (either domain name or IP address)
+```
+Host example.com
+    ForwardAgent yes
+```
+2. Make sure your ssh-agent is enabled. To check if it is run:
+`Get-Service ssh-agent`
+If the ssh-agent if either stopped or disabled run this command as administrator:
+`Start-Service ssh-agent`
+
+
